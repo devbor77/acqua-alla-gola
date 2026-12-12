@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Acqua Alla Gola — A Country House above Dolceacqua, Liguria</title>
+<meta name="description" content="Acqua Alla Gola: a restored stone rustico with a private pool and sea views, in the hills between Dolceacqua and Perinaldo, Liguria, Italy.">
+<meta property="og:title" content="Acqua Alla Gola — Dolceacqua, Liguria">
+<meta property="og:description" content="A restored stone country house with a private pool and sea views in the Ligurian hills.">
+<meta property="og:image" content="img/hero-pool.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/film-poster.webp">
+<style>
+  :root {
+    --ivory: #f5f1ea;
+    --sand: #ebe4d8;
+    --stone: #8a8174;
+    --ink: #2b2925;
+    --ink-soft: #55504a;
+    --line: rgba(43, 41, 37, .16);
+    --serif: "Cormorant Garamond", "Times New Roman", serif;
+    --sans: "Jost", "Helvetica Neue", Arial, sans-serif;
+    --book: "https://www.vrbo.com/5642661ha";
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--ivory);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-weight: 300;
+    font-size: 16px;
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+  }
+  img, video { display: block; width: 100%; height: 100%; object-fit: cover; }
+  a { color: inherit; text-decoration: none; }
+
+  .eyebrow {
+    font-family: var(--sans);
+    font-size: 11px;
+    letter-spacing: .32em;
+    text-transform: uppercase;
+    font-weight: 400;
+    color: var(--stone);
+  }
+  h1, h2, h3 { font-family: var(--serif); font-weight: 300; line-height: 1.12; letter-spacing: .01em; }
+  h2 { font-size: clamp(34px, 4.4vw, 58px); }
+  h3 { font-size: clamp(24px, 2.4vw, 32px); }
+  p.lead { font-family: var(--serif); font-size: clamp(21px, 2.1vw, 27px); line-height: 1.55; font-weight: 300; color: var(--ink); }
+
+  .btn {
+    display: inline-block;
+    font-size: 11px;
+    letter-spacing: .3em;
+    text-transform: uppercase;
+    font-weight: 400;
+    padding: 17px 38px;
+    border: 1px solid currentColor;
+    transition: background .4s, color .4s, border-color .4s;
+  }
+  .btn:hover { background: var(--ink); color: var(--ivory); border-color: var(--ink); }
+  .btn.light:hover { background: var(--ivory); color: var(--ink); border-color: var(--ivory); }
+  .btn.solid { background: var(--ink); color: var(--ivory); border-color: var(--ink); }
+  .btn.solid:hover { background: transparent; color: var(--ink); }
+
+  /* ---------- header ---------- */
+  header {
+    position: fixed; inset: 0 0 auto 0; z-index: 50;
+    display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+    padding: 26px 44px;
+    color: #fff;
+    transition: background .5s, color .5s, padding .5s, border-color .5s;
+    border-bottom: 1px solid transparent;
+  }
+  header.scrolled { background: var(--ivory); color: var(--ink); padding: 16px 44px; border-color: var(--line); }
+  header nav { display: flex; gap: 30px; white-space: nowrap; }
+  header nav a, .menu-toggle { font-size: 11px; letter-spacing: .28em; text-transform: uppercase; font-weight: 400; opacity: .92; }
+  header nav a:hover { opacity: .6; }
+  .wordmark { font-family: var(--serif); font-size: 21px; letter-spacing: .42em; text-transform: uppercase; font-weight: 400; text-align: center; white-space: nowrap; padding-left: .42em; }
+  .header-right { display: flex; justify-content: flex-end; }
+  header .btn { padding: 12px 26px; }
+  header:not(.scrolled) .btn:hover { background: #fff; color: var(--ink); border-color: #fff; }
+  .menu-toggle { display: none; background: none; border: 0; color: inherit; cursor: pointer; font-family: var(--sans); }
+
+  .mobile-menu {
+    position: fixed; inset: 0; z-index: 60; background: var(--ivory);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px;
+    opacity: 0; pointer-events: none; transition: opacity .5s;
+  }
+  .mobile-menu { visibility: hidden; transition: opacity .5s, visibility 0s .5s; }
+  .mobile-menu.open { opacity: 1; pointer-events: auto; visibility: visible; transition: opacity .5s; }
+  .mobile-menu a { font-family: var(--serif); font-size: 32px; font-weight: 300; }
+  .mobile-menu .close { position: absolute; top: 24px; right: 28px; background: none; border: 0; font-size: 11px; letter-spacing: .28em; text-transform: uppercase; cursor: pointer; font-family: var(--sans); color: var(--ink); }
+
+  /* ---------- hero ---------- */
+  .hero { position: relative; height: 100vh; min-height: 620px; overflow: hidden; color: #fff; }
+  .hero-film { position: absolute; inset: 0; background: #1d1c1a; }
+  .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .film-toggle { position: absolute; right: 44px; bottom: 34px; z-index: 3; background: none; border: 0; color: #fff; cursor: pointer;
+    font-family: var(--sans); font-size: 11px; letter-spacing: .28em; text-transform: uppercase; opacity: .8; transition: opacity .3s; }
+  .film-toggle:hover { opacity: 1; }
+  @keyframes drift { from { transform: scale(1.12); } to { transform: scale(1); } }
+  .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.35) 0%, rgba(0,0,0,0) 22%); pointer-events: none; }
+  .scroll-cue { position: absolute; bottom: 34px; left: 50%; z-index: 2; width: 1px; height: 52px; background: rgba(255,255,255,.5); overflow: hidden; }
+  .scroll-cue::after { content: ""; position: absolute; left: 0; top: -52px; width: 1px; height: 52px; background: #fff; animation: cue 2.4s ease-in-out infinite; }
+  @keyframes cue { to { top: 52px; } }
+
+  /* ---------- layout ---------- */
+  section { position: relative; }
+  .wrap { max-width: 1320px; margin: 0 auto; padding: 0 44px; }
+  .pad { padding: clamp(90px, 12vw, 170px) 0; }
+  .center { text-align: center; }
+  .narrow { max-width: 760px; margin: 0 auto; }
+  .rule { width: 1px; height: 64px; background: var(--line); margin: 40px auto; }
+
+  .intro .eyebrow { margin-bottom: 30px; }
+  .intro h2 { margin-bottom: 34px; }
+
+  .split { display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(40px, 7vw, 120px); align-items: center; }
+  .split.flip { grid-template-columns: 1fr 1.15fr; }
+  .split.flip .split-media { order: 2; }
+  .split-media { aspect-ratio: 4 / 5; overflow: hidden; }
+  .split-media.wide { aspect-ratio: 4 / 3; }
+  .split-copy .eyebrow { margin-bottom: 22px; }
+  .split-copy h2 { margin-bottom: 26px; }
+  .split-copy p + p { margin-top: 18px; }
+  .split-copy p { color: var(--ink-soft); }
+
+  .facts { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 44px; border-top: 1px solid var(--line); }
+  .facts div { padding: 22px 0 0; }
+  .facts strong { display: block; font-family: var(--serif); font-weight: 300; font-size: 38px; line-height: 1; color: var(--ink); }
+  .facts span { font-size: 10.5px; letter-spacing: .26em; text-transform: uppercase; color: var(--stone); }
+
+  .bleed { height: 92vh; min-height: 520px; overflow: hidden; position: relative; }
+  .bleed img { transform: scale(1.08); will-change: transform; }
+  .bleed .caption { position: absolute; left: 0; right: 0; bottom: 9vh; text-align: center; color: #fff; z-index: 2; padding: 0 24px; }
+  .bleed .caption p { font-family: var(--serif); font-style: italic; font-size: clamp(26px, 3.2vw, 44px); font-weight: 300; text-shadow: 0 2px 30px rgba(0,0,0,.35); }
+  .bleed::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0) 55%, rgba(0,0,0,.35)); }
+
+  /* ---------- gallery ---------- */
+  .section-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; margin-bottom: 56px; }
+  .section-head .eyebrow { margin-bottom: 18px; }
+  .section-head p { max-width: 440px; color: var(--ink-soft); }
+  .mosaic { display: grid; grid-template-columns: repeat(12, 1fr); grid-auto-rows: 8vw; gap: 14px; }
+  .mosaic figure { overflow: hidden; cursor: zoom-in; position: relative; background: var(--sand); }
+  .mosaic figure img { transition: transform 1.4s cubic-bezier(.2,.7,.2,1); }
+  .mosaic figure:hover img { transform: scale(1.04); }
+  .mosaic figcaption { position: absolute; left: 18px; bottom: 14px; color: #fff; font-size: 10.5px; letter-spacing: .26em; text-transform: uppercase; opacity: 0; transition: opacity .5s; text-shadow: 0 1px 12px rgba(0,0,0,.5); }
+  .mosaic figure:hover figcaption { opacity: 1; }
+  .m1 { grid-column: 1 / 8; grid-row: span 5; }
+  .m2 { grid-column: 8 / 13; grid-row: span 3; }
+  .m3 { grid-column: 8 / 13; grid-row: span 2; }
+  .m4 { grid-column: 1 / 5; grid-row: span 4; }
+  .m5 { grid-column: 5 / 9; grid-row: span 4; }
+  .m6 { grid-column: 9 / 13; grid-row: span 4; }
+  .m7 { grid-column: 1 / 13; grid-row: span 5; }
+
+  /* ---------- rooms ---------- */
+  .rooms { background: var(--sand); }
+  .room-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 4vw, 64px); }
+  .room .media { aspect-ratio: 4 / 3; overflow: hidden; margin-bottom: 28px; cursor: zoom-in; }
+  .room .eyebrow { margin-bottom: 10px; }
+  .room h3 { margin-bottom: 12px; }
+  .room p { color: var(--ink-soft); max-width: 520px; }
+  .room-sub { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px; }
+  .room-sub div { aspect-ratio: 1; overflow: hidden; cursor: zoom-in; }
+
+  /* ---------- video ---------- */
+  .film { display: grid; grid-template-columns: 1fr 1fr; min-height: 100vh; background: #1d1c1a; color: var(--ivory); }
+  .film .vid { position: relative; overflow: hidden; }
+  .film .copy { display: flex; flex-direction: column; justify-content: center; padding: clamp(50px, 8vw, 130px); }
+  .film .eyebrow { color: #b9ae9c; margin-bottom: 22px; }
+  .film h2 { margin-bottom: 26px; }
+  .film p { color: rgba(245,241,234,.72); max-width: 460px; }
+  .film .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
+
+  /* ---------- outdoors ---------- */
+  .outdoor-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; margin-top: 60px; }
+  .outdoor-grid > div { aspect-ratio: 3 / 4; overflow: hidden; cursor: zoom-in; }
+  .outdoor-grid > div:nth-child(2) { margin-top: 70px; }
+
+  /* ---------- table ---------- */
+  .table-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 64px; }
+  .table-row figure { aspect-ratio: 3 / 4; overflow: hidden; cursor: zoom-in; }
+  .table-row figcaption { margin-top: 16px; font-family: var(--serif); font-style: italic; font-size: 19px; color: var(--ink-soft); }
+  .table-row figure { aspect-ratio: auto; overflow: visible; }
+  .table-row .ph { aspect-ratio: 3 / 4; overflow: hidden; }
+
+  /* ---------- surroundings ---------- */
+  .places { margin-top: 60px; border-top: 1px solid var(--line); }
+  .place { display: grid; grid-template-columns: 1fr 2fr auto; gap: 30px; align-items: baseline; padding: 26px 0; border-bottom: 1px solid var(--line); }
+  .place h3 { font-size: 26px; }
+  .place p { color: var(--ink-soft); }
+  .place .dist { font-size: 11px; letter-spacing: .26em; text-transform: uppercase; color: var(--stone); white-space: nowrap; }
+
+  /* ---------- details ---------- */
+  .details { background: var(--sand); }
+  .detail-cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(30px, 5vw, 80px); margin-top: 60px; }
+  .detail-cols h3 { font-size: 24px; margin-bottom: 18px; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+  .detail-cols li { list-style: none; color: var(--ink-soft); padding: 7px 0; font-size: 15px; }
+
+  /* ---------- book ---------- */
+  .book { position: relative; min-height: 100vh; display: flex; align-items: center; justify-content: center; color: #fff; text-align: center; overflow: hidden; }
+  .book > img { position: absolute; inset: 0; }
+  .book::before { content: ""; position: absolute; inset: 0; background: rgba(20, 18, 15, .45); z-index: 1; }
+  .book .inner { position: relative; z-index: 2; padding: 0 24px; max-width: 760px; }
+  .book .eyebrow { color: rgba(255,255,255,.85); margin-bottom: 26px; }
+  .book h2 { font-size: clamp(44px, 6vw, 84px); margin-bottom: 26px; }
+  .book p { font-family: var(--serif); font-size: clamp(20px, 2vw, 24px); color: rgba(255,255,255,.88); margin-bottom: 48px; }
+  .book .meta { margin-top: 34px; font-size: 11px; letter-spacing: .24em; text-transform: uppercase; color: rgba(255,255,255,.7); }
+
+  footer { background: #1d1c1a; color: rgba(245,241,234,.7); padding: 80px 0 50px; }
+  footer .wordmark { color: var(--ivory); font-size: 24px; margin-bottom: 18px; }
+  footer .cols { display: flex; justify-content: space-between; gap: 40px; flex-wrap: wrap; margin-top: 50px; padding-top: 30px; border-top: 1px solid rgba(245,241,234,.14); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; }
+  footer .cols a:hover { color: var(--ivory); }
+
+  /* ---------- lightbox ---------- */
+  .lightbox { position: fixed; inset: 0; z-index: 100; background: rgba(20,18,15,.96); display: flex; align-items: center; justify-content: center; opacity: 0; pointer-events: none; transition: opacity .4s; }
+  .lightbox { visibility: hidden; transition: opacity .4s, visibility 0s .4s; }
+  .lightbox.open { opacity: 1; pointer-events: auto; visibility: visible; transition: opacity .4s; }
+  .lightbox img { width: auto; height: auto; max-width: 90vw; max-height: 86vh; object-fit: contain; }
+  .lightbox button { position: absolute; background: none; border: 0; color: var(--ivory); cursor: pointer; font-family: var(--sans); font-size: 11px; letter-spacing: .3em; text-transform: uppercase; padding: 20px; }
+  .lb-close { top: 14px; right: 18px; }
+  .lb-prev { left: 10px; top: 50%; transform: translateY(-50%); font-size: 28px !important; letter-spacing: 0 !important; }
+  .lb-next { right: 10px; top: 50%; transform: translateY(-50%); font-size: 28px !important; letter-spacing: 0 !important; }
+  .lb-count { bottom: 14px; left: 50%; transform: translateX(-50%); color: rgba(245,241,234,.6) !important; pointer-events: none; }
+
+  /* ---------- reveal ---------- */
+  .reveal { opacity: 0; transform: translateY(34px); transition: opacity 1.3s cubic-bezier(.2,.7,.2,1), transform 1.3s cubic-bezier(.2,.7,.2,1); }
+  .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; transition: none; }
+    html { scroll-behavior: auto; }
+  }
+
+  /* ---------- responsive ---------- */
+  @media (max-width: 1100px) {
+    header nav { display: none; }
+    .menu-toggle { display: block; text-align: left; }
+  }
+  @media (max-width: 980px) {
+    header { padding: 20px 22px; grid-template-columns: auto 1fr auto; }
+    header.scrolled { padding: 14px 22px; }
+    header nav { display: none; }
+    .menu-toggle { display: block; }
+    .wordmark { font-size: 15px; letter-spacing: .3em; }
+    header .btn { padding: 10px 16px; letter-spacing: .2em; }
+    .wrap { padding: 0 22px; }
+    .film-toggle { right: 22px; bottom: 26px; }
+    .split, .split.flip { grid-template-columns: 1fr; }
+    .split.flip .split-media { order: 0; }
+    .section-head { flex-direction: column; align-items: flex-start; }
+    .mosaic { grid-template-columns: 1fr 1fr; grid-auto-rows: 42vw; gap: 10px; }
+    .mosaic figure { grid-column: auto !important; grid-row: auto !important; }
+    .mosaic .m1, .mosaic .m7 { grid-column: 1 / 3 !important; }
+    .room-grid { grid-template-columns: 1fr; }
+    .film { grid-template-columns: 1fr; }
+    .film .vid { height: 80vh; }
+    .outdoor-grid, .table-row { grid-template-columns: 1fr 1fr; }
+    .outdoor-grid > div:nth-child(2) { margin-top: 0; }
+    .outdoor-grid > div:nth-child(3), .table-row figure:nth-child(3) { grid-column: 1 / 3; aspect-ratio: 4 / 3; }
+    .table-row figure:nth-child(3) .ph { aspect-ratio: 4 / 3; }
+    .place { grid-template-columns: 1fr; gap: 6px; }
+    .detail-cols { grid-template-columns: 1fr; }
+    .facts strong { font-size: 30px; }
+  }
+  @media (max-width: 560px) {
+    header .btn { display: none; }
+    header { grid-template-columns: auto 1fr; }
+    .wordmark { text-align: right; }
+  }
+</style>
+</head>
+<body>
+
+<header id="top-bar">
+  <nav aria-label="Primary">
+    <a href="#house">The House</a>
+    <a href="#interiors">Interiors</a>
+    <a href="#outdoors">Pool</a>
+    <a href="#surroundings">Surroundings</a>
+  </nav>
+  <button class="menu-toggle" aria-label="Open menu">Menu</button>
+  <a href="#top" class="wordmark">Acqua Alla Gola</a>
+  <div class="header-right"><a class="btn light book-link" href="#" target="_blank" rel="noopener">Book</a></div>
+</header>
+
+<div class="mobile-menu" aria-hidden="true">
+  <button class="close">Close</button>
+  <a href="#house">The House</a>
+  <a href="#interiors">Interiors</a>
+  <a href="#rooms">Rooms</a>
+  <a href="#outdoors">Pool &amp; Terraces</a>
+  <a href="#surroundings">Surroundings</a>
+  <a href="#book">Reserve</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <video class="hero-film" muted loop playsinline preload="auto" poster="img/film-poster.webp"
+         aria-label="A short film of Acqua Alla Gola: the pool, misty mornings, the stone house, interiors, bedrooms, terraces, meals and the surrounding hills"></video>
+  <h1 class="visually-hidden">Acqua Alla Gola: a country house in Dolceacqua, Liguria, Italy</h1>
+  <button class="film-toggle" type="button" aria-label="Pause film">Pause</button>
+  <div class="scroll-cue" aria-hidden="true"></div>
+</section>
+
+<!-- INTRO -->
+<section class="intro pad center">
+  <div class="wrap narrow">
+    <div class="eyebrow reveal">A country house in the Maritime Alps</div>
+    <h2 class="reveal">Where the olive groves fall away to the sea</h2>
+    <p class="lead reveal">High in the hills between the medieval village of Dolceacqua and the stargazers’ hamlet of Perinaldo, an old stone rustico has been gently reimagined: thick Ligurian walls, black steel windows, white beamed ceilings and nothing but cypress, lavender and silence beyond.</p>
+    <div class="rule reveal"></div>
+  </div>
+</section>
+
+<!-- THE HOUSE -->
+<section id="house" class="pad" style="padding-top:0">
+  <div class="wrap split">
+    <div class="split-media reveal"><img src="img/house.webp" alt="Stone exterior of the house with stairs, cypress and olive tree" loading="lazy"></div>
+    <div class="split-copy reveal">
+      <div class="eyebrow">The House</div>
+      <h2>Old stone, <em>new light</em></h2>
+      <p>A restored rustico expanded into a calm, private villa where tradition meets modern design. The main floor unfolds over a single level of some 150 m², with an open kitchen, dining room and lounge gathered around an open fireplace and framed by tall windows to the valley.</p>
+      <p>Outside, Mediterranean terraces of olive trees and lavender step down to the pool and the south-facing views toward the coast.</p>
+      <div class="facts">
+        <div><strong>184 m²</strong><span>Living space</span></div>
+        <div><strong>2</strong><span>Bedrooms</span></div>
+        <div><strong>4</strong><span>Guests</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BLEED -->
+<section class="bleed">
+  <img class="parallax" src="img/valley.webp" alt="View over green hills and olive groves toward the Mediterranean" loading="lazy">
+  <div class="caption"><p>Quiet, all the way to the horizon.</p></div>
+</section>
+
+<!-- INTERIORS -->
+<section id="interiors" class="pad">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <div class="eyebrow">Interiors</div>
+        <h2>Light, beams &amp; <em>stone</em></h2>
+      </div>
+      <p>Polished white floors, antique carved tables and mid-century chairs. Rooms that stay cool in summer and glow by the fire in the evening.</p>
+    </div>
+    <div class="mosaic gallery">
+      <figure class="m1 reveal"><img src="img/open-plan.webp" alt="Open-plan living, dining and kitchen under white beams" loading="lazy"><figcaption>The great room</figcaption></figure>
+      <figure class="m2 reveal"><img src="img/living.webp" alt="Lounge with fireplace and tall black-framed windows" loading="lazy"><figcaption>The lounge</figcaption></figure>
+      <figure class="m3 reveal"><img src="img/hall.webp" alt="Entrance hall with skylight and antique chairs" loading="lazy"><figcaption>The entrance</figcaption></figure>
+      <figure class="m4 reveal"><img src="img/sunset-lounge.webp" alt="Daybed facing windows at sunset" loading="lazy"><figcaption>Golden hour</figcaption></figure>
+      <figure class="m5 reveal"><img src="img/fireplace.webp" alt="Marble fireplace between two armchairs" loading="lazy"><figcaption>The fireplace</figcaption></figure>
+      <figure class="m6 reveal"><img src="img/alcove.webp" alt="Sitting alcove beneath a skylight" loading="lazy"><figcaption>A reading nook</figcaption></figure>
+      <figure class="m7 reveal"><img src="img/great-room.webp" alt="Wide view of the kitchen and dining area" loading="lazy"><figcaption>Kitchen &amp; dining</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ROOMS -->
+<section id="rooms" class="rooms pad">
+  <div class="wrap">
+    <div class="center narrow reveal" style="margin-bottom:70px">
+      <div class="eyebrow" style="margin-bottom:22px">Rest</div>
+      <h2>Two bedrooms, two baths</h2>
+    </div>
+    <div class="room-grid gallery">
+      <div class="room reveal">
+        <div class="media"><img src="img/bedroom-master.webp" alt="Main bedroom with stone wall and garden doors" loading="lazy"></div>
+        <div class="eyebrow">Main floor</div>
+        <h3>The Main Bedroom</h3>
+        <p>A generous double bed (160 × 200) against hand-laid stone and painted wallpaper, with black steel doors opening straight onto the garden. Shower room with a carved stone basin.</p>
+        <div class="room-sub">
+          <div><img src="img/bathroom.webp" alt="Bathroom with stone basin and stone wall" loading="lazy"></div>
+          <div><img src="img/shower.webp" alt="Walk-in glass shower" loading="lazy"></div>
+        </div>
+      </div>
+      <div class="room reveal">
+        <div class="media"><img src="img/bedroom-two.webp" alt="Second bedroom with stone wall and open wardrobe" loading="lazy"></div>
+        <div class="eyebrow">First floor · Guest apartment</div>
+        <h3>The Guest Room</h3>
+        <p>A small, separate guest apartment upstairs with its own double bed (140 × 200), shower room and toilet: privacy for friends, or a quiet corner to read.</p>
+        <div class="room-sub">
+          <div><img src="img/window-cat.webp" alt="A cat sitting outside a tall window with mountain views" loading="lazy"></div>
+          <div><img src="img/cat.webp" alt="A cat on the stone steps" loading="lazy"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FILM -->
+<section class="film">
+  <div class="vid">
+    <div class="pair" style="height:100%">
+      <video src="video/mist.mp4" poster="img/mist-poster.webp" autoplay muted loop playsinline preload="metadata"></video>
+      <video src="video/lounge.mp4" poster="img/lounge-poster.webp" autoplay muted loop playsinline preload="metadata"></video>
+    </div>
+  </div>
+  <div class="copy reveal">
+    <div class="eyebrow">Mornings</div>
+    <h2>Above the clouds</h2>
+    <p>Some mornings the valley fills with mist and the house floats above it. By ten the sun has burned it off, the doors are open, and the only decision is pool or terrace.</p>
+  </div>
+</section>
+
+<!-- OUTDOORS -->
+<section id="outdoors" class="pad">
+  <div class="wrap">
+    <div class="split flip">
+      <div class="split-media wide reveal"><img src="img/pool-dusk.webp" alt="Pool at dusk with the house lit behind" loading="lazy"></div>
+      <div class="split-copy reveal">
+        <div class="eyebrow">Pool &amp; Terraces</div>
+        <h2>Eleven metres of <em>blue</em></h2>
+        <p>The private pool, 11 m long and 1.40 m deep, runs along the edge of the hillside, facing the mountains and the sea. Sun loungers, shaded corners and a long stone terrace make the outdoors the true living room from May to October.</p>
+        <p>Dinners at sunset, aperitivo with a glass of Rossese, the cicadas winding down.</p>
+      </div>
+    </div>
+    <div class="outdoor-grid gallery">
+      <div class="reveal"><img src="img/pool-swim.webp" alt="Two swimmers floating in the pool under a blue sky" loading="lazy"></div>
+      <div class="reveal"><img src="img/terrace.webp" alt="Terrace walkway along the house above the pool" loading="lazy"></div>
+      <div class="reveal"><img src="img/breakfast.webp" alt="Breakfast laid out on the terrace under the vines" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<!-- TABLE -->
+<section class="pad center" style="padding-top:0">
+  <div class="wrap">
+    <div class="narrow reveal">
+      <div class="eyebrow" style="margin-bottom:22px">La Tavola</div>
+      <h2>Slow lunches, long dinners</h2>
+      <p class="lead" style="margin-top:26px">A fully equipped kitchen, a market in every village, and Liguria’s olive oil, basil and Rossese di Dolceacqua wine within a few minutes’ drive.</p>
+    </div>
+    <div class="table-row gallery">
+      <figure class="reveal"><div class="ph"><img src="img/pizza.webp" alt="Homemade pizza with burrata and basil" loading="lazy"></div><figcaption>Burrata, basil, olive oil</figcaption></figure>
+      <figure class="reveal"><div class="ph"><img src="img/vongole.webp" alt="Spaghetti alle vongole with white wine on the terrace" loading="lazy"></div><figcaption>Vongole on the terrace</figcaption></figure>
+      <figure class="reveal"><div class="ph"><img src="img/pasta.webp" alt="Bowl of fresh filled pasta" loading="lazy"></div><figcaption>Fresh pasta from the village</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- BLEED 2 -->
+<section class="bleed">
+  <img class="parallax" src="img/landscape.webp" alt="The house among olive trees and green hills" loading="lazy">
+  <div class="caption"><p>Between the mountains and the Riviera.</p></div>
+</section>
+
+<!-- SURROUNDINGS -->
+<section id="surroundings" class="pad">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <div class="eyebrow">Surroundings</div>
+        <h2>The Riviera dei Fiori <em>at your feet</em></h2>
+      </div>
+      <p>Rural and fenced, reached by a mountain road. Hiking and cycling trails start at the gate; the coast of Italy and France is an easy drive.</p>
+    </div>
+    <div class="places">
+      <div class="place reveal"><h3>Dolceacqua</h3><p>The medieval village of the Doria castle and Monet’s painted bridge, with wine bars, trattorie and the Rossese vineyards.</p><span class="dist">3 km</span></div>
+      <div class="place reveal"><h3>Perinaldo</h3><p>The hilltop “village of the stars”, home of Cassini and a municipal astronomical observatory.</p><span class="dist">≈ 6 min</span></div>
+      <div class="place reveal"><h3>Bordighera &amp; Vallecrosia</h3><p>Beaches, promenades and palm gardens on the Ligurian coast. Beach equipment is provided at the house.</p><span class="dist">≈ 20 min</span></div>
+      <div class="place reveal"><h3>Sanremo</h3><p>The flower riviera’s classic resort, with its casino, market and an 18-hole golf course.</p><span class="dist">≈ 40 min</span></div>
+      <div class="place reveal"><h3>Monaco, Nice &amp; Cannes</h3><p>The Côte d’Azur for a day of glamour, galleries and seafood.</p><span class="dist">1–2 h</span></div>
+      <div class="place reveal"><h3>Nice Airport</h3><p>The nearest international airport (NCE).</p><span class="dist">≈ 1 h 20</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- DETAILS -->
+<section class="details pad">
+  <div class="wrap">
+    <div class="center reveal">
+      <div class="eyebrow" style="margin-bottom:22px">Good to know</div>
+      <h2>The details</h2>
+    </div>
+    <div class="detail-cols">
+      <div class="reveal">
+        <h3>The house</h3>
+        <ul>
+          <li>Entire home, about 184 m² on two levels</li>
+          <li>2 bedrooms, each with a double bed</li>
+          <li>2 shower rooms, towels provided</li>
+          <li>Open-plan kitchen, dining &amp; lounge</li>
+          <li>Open fireplace</li>
+          <li>Washer, internet</li>
+        </ul>
+      </div>
+      <div class="reveal">
+        <h3>Outdoors</h3>
+        <ul>
+          <li>Private pool, 11 m × 1.40 m deep</li>
+          <li>Terraces, patio &amp; outdoor dining</li>
+          <li>Mediterranean garden with olives &amp; lavender</li>
+          <li>Fenced property, south-facing sea views</li>
+          <li>Private parking on site</li>
+          <li>Beach equipment provided</li>
+        </ul>
+      </div>
+      <div class="reveal">
+        <h3>Your stay</h3>
+        <ul>
+          <li>Check-in from 4:00 pm</li>
+          <li>Check-out by 10:30 am</li>
+          <li>Up to 4 guests; children 13+ welcome</li>
+          <li>One dog or cat welcome (under 25 kg)</li>
+          <li>No smoking, no parties or events</li>
+          <li>Last 600 m is an unpaved track: a car with good ground clearance is recommended</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOK -->
+<section class="book" id="book">
+  <img src="img/sunset-hills.webp" alt="" loading="lazy" style="object-position:50% 40%">
+  <div class="inner reveal">
+    <div class="eyebrow">Reserve</div>
+    <h2>Your stay at Acqua Alla Gola</h2>
+    <p>Choose your dates and reserve securely through Vrbo.</p>
+    <a class="btn light book-link" href="#" target="_blank" rel="noopener">Check availability</a>
+    <div class="meta">Sleeps 4 &nbsp;·&nbsp; 2 bedrooms &nbsp;·&nbsp; 2 baths &nbsp;·&nbsp; Private pool</div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap center">
+    <div class="wordmark">Acqua Alla Gola</div>
+    <div>Between Dolceacqua &amp; Perinaldo · Liguria · Italy</div>
+    <div class="cols">
+      <span>© <span id="yr"></span> Acqua Alla Gola</span>
+      <a class="book-link" href="#" target="_blank" rel="noopener">Book on Vrbo</a>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </div>
+</footer>
+
+<div class="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <button class="lb-close">Close</button>
+  <button class="lb-prev" aria-label="Previous">‹</button>
+  <img alt="">
+  <button class="lb-next" aria-label="Next">›</button>
+  <button class="lb-count" tabindex="-1"></button>
+</div>
+
+<script>
+  const BOOKING_URL = "https://www.vrbo.com/5642661ha";
+  document.querySelectorAll('.book-link').forEach(a => a.href = BOOKING_URL);
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  // Hero film: vertical cut on portrait screens, landscape cut elsewhere
+  const film = document.querySelector('.hero-film');
+  const toggle = document.querySelector('.film-toggle');
+  const pickFilm = () => {
+    const src = matchMedia('(orientation: portrait) and (max-width: 900px)').matches
+      ? 'video/film-portrait.mp4' : 'video/film.mp4';
+    if (!film.src.endsWith(src)) {
+      film.poster = src.includes('portrait') ? 'img/film-portrait-poster.webp' : 'img/film-poster.webp';
+      film.src = src;
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !film.dataset.paused) film.play().catch(() => {});
+    }
+  };
+  pickFilm(); addEventListener('resize', pickFilm);
+  const setToggle = () => { toggle.textContent = film.paused ? 'Play' : 'Pause'; toggle.setAttribute('aria-label', film.paused ? 'Play film' : 'Pause film'); };
+  film.addEventListener('play', setToggle); film.addEventListener('pause', setToggle); setToggle();
+  toggle.onclick = () => { if (film.paused) { delete film.dataset.paused; film.play(); } else { film.dataset.paused = 1; film.pause(); } };
+
+  // Header state
+  const bar = document.getElementById('top-bar');
+  const onScroll = () => {
+    bar.classList.toggle('scrolled', window.scrollY > window.innerHeight * 0.75);
+    document.querySelectorAll('.parallax').forEach(img => {
+      const r = img.parentElement.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > innerHeight) return;
+      const p = (r.top + r.height / 2 - innerHeight / 2) / innerHeight;
+      img.style.transform = `scale(1.08) translateY(${p * -40}px)`;
+    });
+  };
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  // Mobile menu
+  const menu = document.querySelector('.mobile-menu');
+  const setMenu = open => { menu.classList.toggle('open', open); menu.setAttribute('aria-hidden', !open); };
+  document.querySelector('.menu-toggle').onclick = () => setMenu(true);
+  menu.querySelector('.close').onclick = () => setMenu(false);
+  menu.querySelectorAll('a').forEach(a => a.onclick = () => setMenu(false));
+
+  // Reveal on scroll
+  const io = new IntersectionObserver(entries => entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }), { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // Lightbox
+  const lb = document.querySelector('.lightbox'), lbImg = lb.querySelector('img'), lbCount = lb.querySelector('.lb-count');
+  const shots = [...document.querySelectorAll('.gallery img, .split-media img')];
+  let idx = 0;
+  const show = i => { idx = (i + shots.length) % shots.length; lbImg.src = shots[idx].currentSrc || shots[idx].src; lbImg.alt = shots[idx].alt; lbCount.textContent = `${idx + 1} / ${shots.length}`; };
+  shots.forEach((img, i) => { img.style.cursor = 'zoom-in'; img.addEventListener('click', () => { show(i); lb.classList.add('open'); }); });
+  const close = () => lb.classList.remove('open');
+  lb.querySelector('.lb-close').onclick = close;
+  lb.querySelector('.lb-prev').onclick = e => { e.stopPropagation(); show(idx - 1); };
+  lb.querySelector('.lb-next').onclick = e => { e.stopPropagation(); show(idx + 1); };
+  lb.addEventListener('click', e => { if (e.target === lb) close(); });
+  addEventListener('keydown', e => {
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') close();
+    if (e.key === 'ArrowLeft') show(idx - 1);
+    if (e.key === 'ArrowRight') show(idx + 1);
+  });
+</script>
+</body>
+</html>
