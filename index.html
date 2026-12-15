@@ -631,10 +631,12 @@
   const film = document.querySelector('.hero-film');
   const toggle = document.querySelector('.film-toggle');
   const pickFilm = () => {
-    const src = matchMedia('(orientation: portrait) and (max-width: 900px)').matches
-      ? 'video/film-portrait.mp4' : 'video/film.mp4';
+    const base = matchMedia('(orientation: portrait) and (max-width: 900px)').matches ? 'film-portrait' : 'film';
+    // AV1 is sharper at the same size; fall back to H.264 where the browser can't play it
+    const av1 = film.canPlayType('video/mp4; codecs="av01.0.08M.10"') === 'probably';
+    const src = `video/${base}${av1 ? '.av1' : ''}.mp4`;
     if (!film.src.endsWith(src)) {
-      film.poster = src.includes('portrait') ? 'img/film-portrait-poster.webp' : 'img/film-poster.webp';
+      film.poster = `img/${base}-poster.webp`;
       film.src = src;
       if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !film.dataset.paused) film.play().catch(() => {});
     }
