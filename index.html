@@ -210,6 +210,23 @@
   .book .eyebrow { color: rgba(255,255,255,.85); margin-bottom: 26px; }
   .book h2 { font-size: clamp(44px, 6vw, 84px); margin-bottom: 26px; }
   .book p { font-family: var(--serif); font-size: clamp(20px, 2vw, 24px); color: rgba(255,255,255,.88); margin-bottom: 48px; }
+  .book .inner { max-width: 900px; width: 100%; }
+  .booking { display: grid; grid-template-columns: 1fr 1fr .65fr auto; text-align: left;
+    border: 1px solid rgba(255,255,255,.55); background: rgba(20,18,15,.28); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+  .booking .field { display: flex; flex-direction: column; gap: 4px; padding: 16px 22px; border-right: 1px solid rgba(255,255,255,.3); cursor: pointer; }
+  .booking .field span { font-size: 10.5px; letter-spacing: .26em; text-transform: uppercase; color: rgba(255,255,255,.75); }
+  .booking input, .booking select { background: transparent; border: 0; color: #fff; font-family: var(--serif); font-size: 21px; font-weight: 400;
+    width: 100%; padding: 0; outline: none; color-scheme: light; cursor: pointer; -webkit-appearance: none; appearance: none; min-height: 30px; }
+  .booking input::-webkit-calendar-picker-indicator { filter: invert(1); opacity: .85; cursor: pointer; }
+  .booking select option { color: var(--ink); background: var(--ivory); }
+  .booking > *, .booking input, .booking select { min-width: 0; }
+  .booking .field:focus-within { background: rgba(255,255,255,.08); }
+  .booking .field.invalid span { color: #f3c9a8; }
+  .booking button { border: 0; border-radius: 0; cursor: pointer; font-family: var(--sans); background: var(--ivory); color: var(--ink); padding: 0 34px; }
+  .booking button:hover { background: #fff; color: var(--ink); }
+  .booking-msg { min-height: 26px; margin-top: 14px; font-size: 13px; letter-spacing: .06em; color: rgba(255,255,255,.85); }
+  .book-plain { font-size: 11px; letter-spacing: .24em; text-transform: uppercase; color: rgba(255,255,255,.75); border-bottom: 1px solid rgba(255,255,255,.4); padding-bottom: 3px; }
+  .book-plain:hover { color: #fff; border-color: #fff; }
   .book .meta { margin-top: 34px; font-size: 11px; letter-spacing: .24em; text-transform: uppercase; color: rgba(255,255,255,.7); }
 
   footer { background: #1d1c1a; color: rgba(245,241,234,.7); padding: 80px 0 50px; }
@@ -265,6 +282,13 @@
     .table-row figure:nth-child(3) .ph { aspect-ratio: 4 / 3; }
     .place { grid-template-columns: 1fr; gap: 6px; }
     .detail-cols { grid-template-columns: 1fr; }
+    .booking { grid-template-columns: 1fr 1fr; }
+    .booking .field:nth-child(2) { border-right: 0; }
+    .booking .field.guests { grid-column: 1 / 3; border-right: 0; border-top: 1px solid rgba(255,255,255,.3); }
+    .booking .field:nth-child(1), .booking .field:nth-child(2) { border-bottom: 0; }
+    .booking button { grid-column: 1 / 3; padding: 18px; }
+    .booking .field { padding: 14px 16px; }
+    .booking input, .booking select { font-size: 18px; }
     .facts strong { font-size: 30px; }
   }
   @media (max-width: 560px) {
@@ -285,7 +309,7 @@
   </nav>
   <button class="menu-toggle" aria-label="Open menu">Menu</button>
   <a href="#top" class="wordmark">Acqua Alla Gola</a>
-  <div class="header-right"><a class="btn light book-link" href="#" target="_blank" rel="noopener">Book</a></div>
+  <div class="header-right"><a class="btn light" href="#book">Book</a></div>
 </header>
 
 <div class="mobile-menu" aria-hidden="true">
@@ -524,8 +548,19 @@
   <div class="inner reveal">
     <div class="eyebrow">Reserve</div>
     <h2>Your stay at Acqua Alla Gola</h2>
-    <p>Choose your dates and reserve securely through Vrbo.</p>
-    <a class="btn light book-link" href="#" target="_blank" rel="noopener">Check availability</a>
+    <p>Choose your dates and guests. We’ll open Vrbo with your stay ready to confirm.</p>
+    <form class="booking" novalidate>
+      <label class="field"><span>Arrival</span><input type="date" id="chkin" name="chkin" required></label>
+      <label class="field"><span>Departure</span><input type="date" id="chkout" name="chkout" required></label>
+      <label class="field guests"><span>Guests</span>
+        <select id="guests" name="guests">
+          <option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option>
+        </select>
+      </label>
+      <button class="btn light" type="submit">Check availability</button>
+    </form>
+    <div class="booking-msg" role="status" aria-live="polite"></div>
+    <a class="book-plain book-link" href="#" target="_blank" rel="noopener">Or view the listing on Vrbo</a>
     <div class="meta">Sleeps 4 &nbsp;·&nbsp; 2 bedrooms &nbsp;·&nbsp; 2 baths &nbsp;·&nbsp; Private pool</div>
   </div>
 </section>
@@ -553,6 +588,43 @@
 <script>
   const BOOKING_URL = "https://www.vrbo.com/5642661ha";
   document.querySelectorAll('.book-link').forEach(a => a.href = BOOKING_URL);
+
+  // Booking form: opens the Vrbo listing with dates and guests filled in
+  const form = document.querySelector('.booking');
+  const chkin = form.querySelector('#chkin'), chkout = form.querySelector('#chkout'), guests = form.querySelector('#guests');
+  const msg = document.querySelector('.booking-msg');
+  const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  const parse = v => { const [y, m, d] = v.split('-').map(Number); return new Date(y, m - 1, d); };
+  const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
+  const nights = () => Math.round((parse(chkout.value) - parse(chkin.value)) / 864e5);
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  chkin.min = iso(today); chkout.min = iso(addDays(today, 1));
+  const summary = () => {
+    if (chkin.value && chkout.value && nights() > 0) {
+      const n = nights(), g = +guests.value;
+      msg.textContent = `${n} night${n > 1 ? 's' : ''} · ${g} guest${g > 1 ? 's' : ''}`;
+    } else msg.textContent = '';
+  };
+  chkin.addEventListener('change', () => {
+    if (!chkin.value) return summary();
+    const next = addDays(parse(chkin.value), 1);
+    chkout.min = iso(next);
+    if (!chkout.value || parse(chkout.value) <= parse(chkin.value)) chkout.value = iso(addDays(parse(chkin.value), 7));
+    chkin.parentElement.classList.remove('invalid');
+    summary();
+  });
+  chkout.addEventListener('change', () => { chkout.parentElement.classList.remove('invalid'); summary(); });
+  guests.addEventListener('change', summary);
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const problems = [];
+    if (!chkin.value || parse(chkin.value) < today) { problems.push('arrival'); chkin.parentElement.classList.add('invalid'); }
+    if (!chkout.value || (chkin.value && nights() < 1)) { problems.push('departure'); chkout.parentElement.classList.add('invalid'); }
+    if (problems.length) { msg.textContent = `Please choose your ${problems.join(' and ')} date${problems.length > 1 ? 's' : ''}.`; return; }
+    const a = chkin.value, b = chkout.value;
+    const q = new URLSearchParams({ chkin: a, chkout: b, d1: a, d2: b, startDate: a, endDate: b, adults: guests.value });
+    window.open(`${BOOKING_URL}?${q}`, '_blank', 'noopener');
+  });
   document.getElementById('yr').textContent = new Date().getFullYear();
 
   // Hero film: vertical cut on portrait screens, landscape cut elsewhere
