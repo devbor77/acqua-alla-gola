@@ -609,7 +609,8 @@
     if (!chkin.value) return summary();
     const next = addDays(parse(chkin.value), 1);
     chkout.min = iso(next);
-    if (!chkout.value || parse(chkout.value) <= parse(chkin.value)) chkout.value = iso(addDays(parse(chkin.value), 7));
+    // never pick a departure for the guest; only clear one that is no longer after arrival
+    if (chkout.value && parse(chkout.value) <= parse(chkin.value)) chkout.value = '';
     chkin.parentElement.classList.remove('invalid');
     summary();
   });
